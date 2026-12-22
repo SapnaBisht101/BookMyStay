@@ -1,0 +1,383 @@
+body{
+    background-color: rgb(246, 241, 242);
+}
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass{
+    color:#fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color:#222222 !important;
+}
+
+
+.f-info {
+    display: flex;
+    height: 8rem;
+    background-color: rgb(235, 228, 228);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+    text-align: center;
+}
+
+.f-info-socials,
+.f-info-links {
+    width: 100%;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+    margin-right: 1rem;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+
+
+/* Listings container */
+
+.listings-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* Individual listing card */
+
+.listing-card {
+    width: 100%;
+    border: none;
+    margin-bottom: 2rem;
+}
+
+/* Listing image */
+
+.listing-img {
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+/* Card information */
+
+.card-info {
+    padding: 0.5rem 0;
+}
+
+.listing-title {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.listing-price {
+    margin: 0;
+}
+
+/* Remove default anchor styling */
+
+.listing-link {
+    text-decoration: none;
+    color: #222222;
+}
+
+/* Hover effect */
+
+.listing-card:hover {
+    opacity: 0.85;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .listings-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .listings-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* Individual listing page */
+
+.show-container {
+    max-width: 750px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.show-card {
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: white;
+}
+
+.show-img {
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+}
+
+.show-card-body {
+    padding: 1.5rem;
+}
+
+.show-card-body p {
+    margin-bottom: 1rem;
+}
+
+.show-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.edit-btn {
+    background-color: #fe424d;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.delete-btn {
+    background-color: #222;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .show-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .show-img {
+        height: 18rem;
+    }
+}
+
+
+
+/* Edit Listing Page */
+
+.edit-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: rgb(247, 245, 245);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-container h3 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #080505;
+}
+
+.edit-container .form-group {
+    margin-bottom: 22px;
+}
+
+.edit-container label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.edit-container input,
+.edit-container textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.edit-container input:focus,
+.edit-container textarea:focus {
+    border-color: #0e0708;
+    box-shadow: 0 0 5px rgba(254, 66, 77, 0.25);
+}
+
+.edit-container textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.edit-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: #fe424d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-container button:hover {
+    background-color: #130d0e;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .edit-container {
+        margin: 25px 15px;
+        padding: 25px 20px;
+    }
+
+    .edit-container h3 {
+        font-size: 24px;
+    }
+}
+
+
+
+/* New Listing Page */
+
+.new-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.new-container h3 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #fe424d;
+}
+
+.new-container .form-group {
+    margin-bottom: 22px;
+}
+
+.new-container label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.new-container input,
+.new-container textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.new-container input:focus,
+.new-container textarea:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 5px rgba(254, 66, 77, 0.25);
+}
+
+.new-container textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.new-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: #fe424d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.new-container button:hover {
+    background-color: #e0313c;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .new-container {
+        margin: 25px 15px;
+        padding: 25px 20px;
+    }
+
+    .new-container h3 {
+        font-size: 24px;
+    }
+}
+
+
+/* Error message styling */
+
+.error {
+    display: block;
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+/* Invalid input styling */
+
+.invalid {
+    border: 1px solid #dc3545 !important;
+    outline: none;
+}
+
+/* Focus styling */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+}

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Listing | WanderLust</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="new-container">
+
+        <form method="POST" action="/listings" id="listingForm" novalidate>
+
+            <h3>Create a New Listing</h3>
+
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input
+                    id="title"
+                    name="listing[title]"
+                    placeholder="Enter title"
+                    type="text"
+                    required
+                >
+
+                <small class="error"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                id="description"
+                name="listing[description]"
+                placeholder="Enter description"
+                required
+                ></textarea>
+                <small class="error"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="image">Image URL</label>
+                <input
+                id="image"
+                name="listing[image]"
+                placeholder="Enter image URL"
+                type="text"
+                >
+                <small class="error"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Price (₹)</label>
+                <input
+                id="price"
+                name="listing[price]"
+                placeholder="Enter amount"
+                type="number"
+                min="0"
+                required
+                >
+                <small class="error"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                id="location"
+                name="listing[location]"
+                placeholder="Enter location"
+                type="text"
+                required
+                >
+                <small class="error"></small>
+            </div>
+
+            <button type="submit">Add Listing</button>
+
+        </form>
+
+    </div>
+    <script src="/js/validation.js" ></script>
+
+</body>
+</html>
