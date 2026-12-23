@@ -1,4 +1,5 @@
 const mongoose=require('mongoose');
+const reviews = require('./reviews');
 const Schema=mongoose.Schema;
 
 const listingSchema=new Schema({
@@ -28,7 +29,13 @@ const listingSchema=new Schema({
     country: {
         type: String,
         required: true
-    }
+    },
+    reviews:[
+        {
+            type:Schema.Types.ObjectId,
+            ref:"Review"
+        }
+    ]
 
 });
 
