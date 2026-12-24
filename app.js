@@ -8,6 +8,9 @@ const ejsMate=require("ejs-mate")
 const asyncWrap=require("./utils/asyncWrap.js")
 const ExpressError=require("./utils/ExpressError.js")
 const { validateListing } = require("./middleware.js");
+const { validateReview } = require("./middleware.js");
+
+const Review=require("./models/reviews.js")
 
 const MONGO_URL="mongodb://127.0.0.1:27017/wanderlust";
 
@@ -46,7 +49,7 @@ app.get("/listings",async(req,res)=>{
 
 app.get("/listings/:id",async(req,res)=>{
     let {id}=req.params;
-   const listing=await Listing.findById(id);
+   const listing=await Listing.findById(id).populate("reviews");
    res.render("listings/show.ejs",{listing});
 });
 
@@ -63,6 +66,7 @@ app.post("/listings",asyncWrap(async (req,res) => {
 
     console.log(listing);
 }));
+
 
 //editroute
 app.get("/listings/:id/edit",async (req,res)=>{
@@ -87,7 +91,25 @@ app.delete("/listings/:id",async (req,res)=>{
     res.redirect("/Listings");  
 });
 
+//post route for reviews 
+app.post(
+    "/listings/:id/reviews",
+    validateReview,
+    asyncWrap(async (req, res) => {
 
+        let listing = await Listing.findById(req.params.id);
+
+        let newReview = new Review(req.body.review);
+
+        await newReview.save();
+
+        listing.reviews.push(newReview._id);
+
+        await listing.save();
+
+        res.redirect(`/listings/${listing._id}`);
+    })
+);
 // app.get("/testListing",async (req,res)=>{
 //     let sampleListing=new Listing({
 //         title:"My New Villa",
@@ -106,11 +128,9 @@ app.all("/{*splat}",(req,res,next)=>{
 });
 
 app.use((err,req,res,next)=>{
-     throw new ExpressError(401,"Kuch gdbd hai ");
-    // let {status=400,msg="kuch to gadbad hogyi hai "}=err;
-    // res.status(status).send(msg);
+    let {status=500, message="Something went wrong"}=err;
+    res.status(status).send(message);
 });
-
 
 
 app.listen(8080,()=>{

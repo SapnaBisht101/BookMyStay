@@ -1,72 +1,97 @@
-
 const form = document.querySelector("#listingForm");
 
-const inputs = form.querySelectorAll("input, textarea");
+if (form) {
 
-// Function to validate individual fields
-function validateField(input) {
+    const inputs = form.querySelectorAll("input, textarea");
 
-    const error = input.parentElement.querySelector(".error");
+    function validateField(input) {
 
-    let message = "";
+        const error = input.parentElement.querySelector(".error");
 
-    if (input.validity.valueMissing) {
-        message = "This field is required";
+        let message = "";
+
+        if (input.validity.valueMissing) {
+            message = "This field is required";
+        }
+        else if (input.validity.typeMismatch) {
+            message = "Please enter a valid URL";
+        }
+        else if (input.validity.rangeUnderflow) {
+            message = "Price cannot be negative";
+        }
+
+        error.innerText = message;
+
+        if (message !== "") {
+            input.classList.add("invalid");
+        }
+        else {
+            input.classList.remove("invalid");
+        }
+
+        return input.validity.valid;
     }
-
-    else if (input.validity.typeMismatch) {
-        message = "Please enter a valid URL";
-    }
-
-    else if (input.validity.rangeUnderflow) {
-        message = "Price cannot be negative";
-    }
-
-    // Display error message
-    error.innerText = message;
-
-    // Add/remove invalid class
-    if (message !== "") {
-        input.classList.add("invalid");
-    }
-    else {
-        input.classList.remove("invalid");
-    }
-
-    return input.validity.valid;
-}
-
-
-// Validate when user leaves a field
-inputs.forEach((input) => {
-
-    input.addEventListener("blur", () => {
-        validateField(input);
-    });
-
-    // Remove error as user corrects the input
-    input.addEventListener("input", () => {
-        validateField(input);
-    });
-
-});
-
-
-// Validate entire form before submission
-form.addEventListener("submit", (event) => {
-
-    let isValid = true;
 
     inputs.forEach((input) => {
 
-        if (!validateField(input)) {
-            isValid = false;
-        }
+        input.addEventListener("blur", () => {
+            validateField(input);
+        });
+
+        input.addEventListener("input", () => {
+            validateField(input);
+        });
 
     });
 
-    if (!isValid) {
-        event.preventDefault();
+    form.addEventListener("submit", (event) => {
+
+        let isValid = true;
+
+        inputs.forEach((input) => {
+            if (!validateField(input)) {
+                isValid = false;
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault();
+        }
+
+    });
+}
+
+
+const reviewForm = document.querySelector("#reviewForm");
+
+if (reviewForm) {
+
+    const comment = reviewForm.querySelector("#comment");
+    const error = reviewForm.querySelector(".error");
+
+    function validateComment() {
+
+        if (comment.value.trim() === "") {
+            error.innerText = "Please enter a comment.";
+            comment.classList.add("invalid");
+            return false;
+        }
+
+        error.innerText = "";
+        comment.classList.remove("invalid");
+
+        return true;
     }
 
-});
+    comment.addEventListener("blur", validateComment);
+
+    comment.addEventListener("input", validateComment);
+
+    reviewForm.addEventListener("submit", (event) => {
+
+        if (!validateComment()) {
+            event.preventDefault();
+        }
+
+    });
+}

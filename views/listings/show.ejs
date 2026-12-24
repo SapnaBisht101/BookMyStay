@@ -4,7 +4,7 @@
 <body>
     <div class="show-container">
 
-        <h3>Listing Details :</h3>
+        <h3><%= listing.title %></h3>
 
         <div class="show-card">
 
@@ -15,8 +15,6 @@
             >
 
             <div class="show-card-body">
-
-                <h3><%= listing.title %></h3>
 
                 <p><%= listing.description %></p>
 
@@ -41,6 +39,92 @@
 
             </div>
         </div>
+
+        <div>
+          <!-- Leave a Review Section -->
+
+<div class="leave-review-section">
+
+    <div class="review-form-heading">
+        <h3>Share Your Experience</h3>
+        <p>How was your stay? We'd love to hear from you!</p>
+    </div>
+
+    <form
+        action="/listings/<%= listing._id %>/reviews"
+        method="POST"
+        novalidate
+        id="reviewForm"
+        class="review-form"
+    >
+
+        <!-- Rating -->
+        <div class="form-group">
+            <label for="rating">Your Rating</label>
+
+            <div class="rating-input">
+                <input
+                    type="range"
+                    min="1"
+                    max="5"
+                    id="rating"
+                    name="review[rating]"
+                    value="5"
+                    required
+                />
+                <span id="ratingValue">5 ★</span>
+            </div>
+
+        </div>
+
+        <!-- Comment -->
+        <div class="form-group">
+            <label for="comment">Your Review</label>
+
+            <textarea
+                name="review[comment]"
+                id="comment"
+                rows="5"
+                placeholder="Tell us about your experience..."
+                required
+            ></textarea>
+
+            <small class="error"></small>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="review-submit-btn">
+            Submit Review
+            <span>→</span>
+        </button>
+
+    </form>
+
+</div>
+
+                 <small class="error"></small>
+               
+
+
+            </form>
+
+            <!-- Reviews Section -->
+<div class="reviews-section">
+    <h3>Reviews</h3>
+
+    <div class="reviews-grid">
+        <% for(let review of listing.reviews) { %>
+            <div class="review-card">
+                <p><%= review.comment %></p>
+                <p><%= review.rating %> star</p>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+        </div>
+
+        <script src="/js/validation.js"></script>
 
     </div>
 </body>
