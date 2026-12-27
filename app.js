@@ -66,18 +66,18 @@ app.use((req,res,next)=>{
 
 app.use("/listings",listingRoute);
 app.use("/listings/:id/reviews",reviewRoute);
-app.use("/user",userRoute);
+app.use("/",userRoute);
 
 
 //creating a fake user
-app.get("/demouser", async (req,res)=>{
-    let fakeUser=new User({
-        email:"sapna@gmail.com",
-        username:"sapna",
-    });
-    let registeredUser= await User.register(fakeUser,"hellosapna");
-    res.send("user registered successfully")
-})
+// app.get("/demouser", async (req,res)=>{
+//     let fakeUser=new User({
+//         email:"sapna@gmail.com",
+//         username:"sapna",
+//     });
+//     let registeredUser= await User.register(fakeUser,"hellosapna");
+//     res.send("user registered successfully")
+// })
 
 app.get("/",(req,res)=>{
     res.send('i  am root');
