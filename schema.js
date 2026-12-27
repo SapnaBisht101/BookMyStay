@@ -1,3 +1,4 @@
+
 const Joi = require("joi");
 
 const listingSchema = Joi.object({
@@ -11,8 +12,6 @@ const listingSchema = Joi.object({
     }).required()
 });
 
-module.exports = listingSchema;
-
 const reviewSchema = Joi.object({
     review: Joi.object({
         rating: Joi.number().min(1).max(5).required(),
@@ -20,4 +19,7 @@ const reviewSchema = Joi.object({
     }).required()
 });
 
-module.exports = reviewSchema;
+module.exports = {
+    listingSchema,
+    reviewSchema
+};

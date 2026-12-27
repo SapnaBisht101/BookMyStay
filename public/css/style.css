@@ -662,3 +662,44 @@ body{
     border-radius: 5px;
     width: 200px;
 }
+
+
+.flash-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 14px 18px;
+    margin: 16px 0;
+    border: 1px solid;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.flash-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-color: #a3cfbb;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border-color: #f1aeb5;
+}
+
+.flash-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.flash-close:hover {
+    opacity: 0.7;
+}

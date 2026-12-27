@@ -117,6 +117,9 @@
             <div class="review-card">
                 <p><%= review.comment %></p>
                 <p><%= review.rating %> star</p>
+             <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                    <button>Delete</button>
+              </form>  
             </div>
         <% } %>
     </div>

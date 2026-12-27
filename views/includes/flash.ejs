@@ -1,0 +1,23 @@
+<% if (success && success.length > 0) { %>
+    <div class="flash-alert flash-success" role="status">
+        <span><%= success[0] %></span>
+
+        <button type="button"
+                class="flash-close"
+                aria-label="Close message">
+            &times;
+        </button>
+    </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+    <div class="flash-alert flash-error" role="alert">
+        <span><%= error[0] %></span>
+
+        <button type="button"
+                class="flash-close"
+                aria-label="Close message">
+            &times;
+        </button>
+    </div>
+<% } %>
