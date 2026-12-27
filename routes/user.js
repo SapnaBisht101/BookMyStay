@@ -20,5 +20,14 @@ router.post("/signup",async(req,res)=>{
    res.redirect("/listings");
 })
 
+router.get("/login",async(req,res)=>{
+    res.render("../views/users/login.ejs")
+    // res.send("get login working fine");
+})
+
+router.post("/login",(req,res)=>{
+    req.flash("success","User logged in successfully");
+    res.redirect("/listings")
+})
 
 module.exports = router;
