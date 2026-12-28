@@ -1,6 +1,6 @@
 const express=require("express")
 const router = express.Router({ mergeParams: true });
-const { validateReview } = require("../middleware.js");
+const { validateReview, isLoggedIn,isOwner, isReviewAuthor } = require("../middleware.js");
 const asyncWrap=require("../utils/asyncWrap.js")
 const Review=require("../models/reviews.js")
 const Listing=require('../models/listing.js');
@@ -9,6 +9,7 @@ const Listing=require('../models/listing.js');
 //post route for reviews 
 router.post(
     "/",
+    isLoggedIn, 
     validateReview,
     asyncWrap(async (req, res) => {
 
@@ -16,7 +17,9 @@ router.post(
 
         let newReview = new Review(req.body.review);
 
+        newReview.author = req.user._id;
         await newReview.save();
+
 
         listing.reviews.push(newReview._id);
 
@@ -26,16 +29,22 @@ router.post(
     })
 );
 
+router.delete("/:reviewId", isLoggedIn,isReviewAuthor, asyncWrap(async (req, res) => {
 
-router.delete("/:reviewId",asyncWrap((async(req,res)=>{
-    let {id,reviewId}=req.params;
-    await Listing.findByIdAndUpdate(id,{
-        $pull:{reviews:reviewId}
+    let { id, reviewId } = req.params;
+
+    await Listing.findByIdAndUpdate(id, {
+        $pull: {
+            reviews: reviewId
+        }
     });
-    await Review.findByIdAndDelete(reviewId);
-    res.redirect(`/listings/${id}`);
-})
 
-))
+    await Review.findByIdAndDelete(reviewId);
+
+    req.flash("success", "Review Deleted!");
+
+    res.redirect(`/listings/${id}`);
+
+}));
 
 module.exports=router;

@@ -16,6 +16,7 @@
 
             <div class="show-card-body">
 
+                <p><%= listing.owner.username %></p>
                 <p><%= listing.description %></p>
 
                 <p>
@@ -24,18 +25,21 @@
                 </p>
 
                 <p><%= listing.location %>, <%= listing.country %></p>
+<% if (currUser && listing.owner && currUser._id.toString() === listing.owner._id.toString()) { %>
 
-                <div class="show-actions">
+    <div class="show-actions">
 
-                    <a href="/listings/<%= listing._id %>/edit" class="edit-btn">
-                        Edit this Listing
-                    </a>
+        <a href="/listings/<%= listing._id %>/edit" class="edit-btn">
+            Edit
+        </a>
 
-                    <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-                        <button class="delete-btn">Delete this Listing</button>
-                    </form>
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+            <button class="delete-btn">Delete</button>
+        </form>
 
-                </div>
+    </div>
+
+<% } %>
 
             </div>
         </div>
@@ -43,6 +47,8 @@
         <div>
           <!-- Leave a Review Section -->
 
+
+  <% if (currUser ) { %>
 <div class="leave-review-section">
 
     <div class="review-form-heading">
@@ -101,12 +107,16 @@
     </form>
 
 </div>
+<% } %>
+
+
+
 
                  <small class="error"></small>
                
 
 
-            </form>
+           
 
             <!-- Reviews Section -->
 <div class="reviews-section">
@@ -115,6 +125,8 @@
     <div class="reviews-grid">
         <% for(let review of listing.reviews) { %>
             <div class="review-card">
+
+                <p>By: <%= review.author ? review.author.username : "Unknown User" %></p>
                 <p><%= review.comment %></p>
                 <p><%= review.rating %> star</p>
              <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">

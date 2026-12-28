@@ -18,7 +18,7 @@ const sessionOptions={
     secret:"secretKeyMeri",
     resave:false,
     saveUninitialized:true,
-    cookies:{
+    cookie:{
         expires:Date.now()*7*24*60*60*1000,
         maxAge:7*24*60*60*1000,
         httpOnly:true
@@ -60,7 +60,7 @@ passport.deserializeUser(User.deserializeUser());
 app.use((req,res,next)=>{
     res.locals.success=req.flash("success");
     res.locals.error=req.flash("error");
-
+    res.locals.currUser=req.user;
     next();
 })
 
@@ -79,6 +79,8 @@ app.use("/",userRoute);
 //     res.send("user registered successfully")
 // })
 
+
+
 app.get("/",(req,res)=>{
     res.send('i  am root');
 });
@@ -88,6 +90,7 @@ app.all("/{*splat}",(req,res,next)=>{
 });
 
 app.use((err,req,res,next)=>{
+   
     let {status=500, message="Something went wrong"}=err;
     res.status(status).send(message);
 });

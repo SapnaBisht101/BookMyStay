@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Listing = require("../models/listing.js");
 const asyncWrap = require("../utils/asyncWrap.js");
-const { validateListing } = require("../middleware.js");
+const { validateListing, isLoggedIn,isOwner } = require("../middleware.js");
 const Review = require("../models/reviews.js");
 
 router.get(
@@ -13,15 +13,25 @@ router.get(
   }),
 );
 //new route
-router.get("/new", (req, res) => {
+router.get("/new",isLoggedIn, (req, res) => {
   res.render("listings/new.ejs");
+
 });
+
+
 
 router.get(
   "/:id",
   asyncWrap(async (req, res) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id).populate("reviews");
+   const listing = await Listing.findById(id)
+        .populate({
+            path: "reviews",
+            populate: {
+                path: "author"
+            }
+        })
+        .populate("owner");
 
     if (!listing) {
       req.flash("error", "Listing does not exist!");
@@ -32,12 +42,15 @@ router.get(
   }),
 );
 
+
 //create route
 router.post(
   "/",
   validateListing,
+  isLoggedIn,
   asyncWrap(async (req, res) => {
     const newListing = new Listing(req.body.listing);
+    newListing.owner=req.user._id;
 
     await newListing.save();
 
@@ -50,7 +63,7 @@ router.post(
 
 //editroute
 router.get(
-  "/:id/edit",
+  "/:id/edit",isLoggedIn,isOwner,
   asyncWrap(async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
@@ -65,17 +78,20 @@ router.get(
 );
 
 //update route
-router.put("/:id", async (req, res) => {
+router.put("/:id",isLoggedIn,isOwner, async (req, res) => {
   let { id } = req.params;
+  let listing=await Listing.findById(id);
+  
   await Listing.findByIdAndUpdate(id, { ...req.body.listing });
   req.flash("success", "Listing updated successfully!");
 
   res.redirect("/listings");
 });
 
+
 //delete route
 router.delete(
-  "/:id",
+  "/:id",isLoggedIn,isOwner,
   asyncWrap(async (req, res) => {
     let { id } = req.params;
 
