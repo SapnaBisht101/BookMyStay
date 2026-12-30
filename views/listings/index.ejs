@@ -14,7 +14,7 @@
                     <div class="listing-card">
 
                         <img 
-                            src="<%= listing.image %>" 
+                           src="<%= listing.image.url %>" alt="listing image"
                             alt="listing image"
                             class="listing-img"
                         >
@@ -25,8 +25,12 @@
                             </p>
 
                             <p class="listing-price">
-                                ₹ <%= listing.price.toLocaleString("en-IN") %> / night
-                            </p>
+    ₹ <%= listing.price.toLocaleString("en-IN") %> / night
+
+    <span class="gst-text" style="display: none;">
+        +18% GST
+    </span>
+</p>
                         </div>
 
                     </div>
@@ -36,4 +40,18 @@
             <% } %>
         </div>
     </div>
+
+    <script>
+    const gstToggle = document.querySelector("#gstToggle");
+
+    gstToggle.addEventListener("change", function () {
+
+        const gstTexts = document.querySelectorAll(".gst-text");
+
+        gstTexts.forEach(text => {
+            text.style.display = this.checked ? "inline" : "none";
+        });
+
+    });
+</script>
 </body>

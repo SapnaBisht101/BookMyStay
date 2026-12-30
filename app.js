@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express=require('express');
 const app=express();
 const mongoose =require('mongoose');
@@ -14,12 +15,14 @@ const localStrategy=require("passport-local")
 const User=require("./models/user.js")
 const userRoute=require("./routes/user.js")
 
+
+
 const sessionOptions={
     secret:"secretKeyMeri",
     resave:false,
     saveUninitialized:true,
     cookie:{
-        expires:Date.now()*7*24*60*60*1000,
+        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
         maxAge:7*24*60*60*1000,
         httpOnly:true
     }
@@ -54,7 +57,10 @@ app.use(passport.session());
 passport.use(new localStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
-
+app.use((req, res, next) => {
+    res.locals.MAP_TOKEN = process.env.MAP_TOKEN;
+    next();
+});
 
 
 app.use((req,res,next)=>{
@@ -81,20 +87,26 @@ app.use("/",userRoute);
 
 
 
-app.get("/",(req,res)=>{
-    res.send('i  am root');
-});
+// app.get("/",(req,res)=>{
+//     res.send('i  am root');
+// });
 
 app.all("/{*splat}",(req,res,next)=>{
     next(new ExpressError(404,"Page not found"))
 });
+app.use((err, req, res, next) => {
+    console.log("========== ACTUAL ERROR ==========");
+    console.log(err);
+    console.log("Error message:", err.message);
+    console.log("Error name:", err.name);
+    console.log("Error stack:", err.stack);
+    console.log("===================================");
 
-app.use((err,req,res,next)=>{
-   
-    let {status=500, message="Something went wrong"}=err;
-    res.status(status).send(message);
+    const statusCode = err.statusCode || err.status || 500;
+    const message = err.message || "Something went wrong";
+
+    res.status(statusCode).send(message);
 });
-
 
 app.listen(8080,()=>{
     console.log('server is running on port 8080');  

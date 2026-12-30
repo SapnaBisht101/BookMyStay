@@ -9,7 +9,7 @@
         <div class="show-card">
 
             <img 
-                src="<%= listing.image %>" 
+                src="<%= listing.image.url %>" alt="listing image"
                 alt="listing image"
                 class="show-img"
             >
@@ -64,24 +64,45 @@
         class="review-form"
     >
 
-        <!-- Rating -->
-        <div class="form-group">
-            <label for="rating">Your Rating</label>
+  
+<!-- Rating -->
+<div class="form-group">
+    <label>Your Rating</label>
 
-            <div class="rating-input">
-                <input
-                    type="range"
-                    min="1"
-                    max="5"
-                    id="rating"
-                    name="review[rating]"
-                    value="5"
-                    required
-                />
-                <span id="ratingValue">5 ★</span>
-            </div>
+    <fieldset class="starability-slot rating-input">
 
-        </div>
+        <input
+            type="radio"
+            id="no-rate"
+            class="input-no-rate"
+            name="review[rating]"
+            value="1"
+            checked
+            aria-label="No rating."
+        />
+
+        <input type="radio" id="first-rate1"
+            name="review[rating]" value="1" />
+        <label for="first-rate1" title="Terrible">1 star</label>
+
+        <input type="radio" id="first-rate2"
+            name="review[rating]" value="2" />
+        <label for="first-rate2" title="Not good">2 stars</label>
+
+        <input type="radio" id="first-rate3"
+            name="review[rating]" value="3" />
+        <label for="first-rate3" title="Average">3 stars</label>
+
+        <input type="radio" id="first-rate4"
+            name="review[rating]" value="4" />
+        <label for="first-rate4" title="Very good">4 stars</label>
+
+        <input type="radio" id="first-rate5"
+            name="review[rating]" value="5" />
+        <label for="first-rate5" title="Amazing">5 stars</label>
+
+    </fieldset>
+</div>
 
         <!-- Comment -->
         <div class="form-group">
@@ -110,13 +131,9 @@
 <% } %>
 
 
-
-
                  <small class="error"></small>
-               
+ 
 
-
-           
 
             <!-- Reviews Section -->
 <div class="reviews-section">
@@ -128,7 +145,10 @@
 
                 <p>By: <%= review.author ? review.author.username : "Unknown User" %></p>
                 <p><%= review.comment %></p>
-                <p><%= review.rating %> star</p>
+            
+               <p class="starability-result"
+   data-rating="<%= review.rating %>">
+</p>
              <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
                     <button>Delete</button>
               </form>  
@@ -137,7 +157,43 @@
     </div>
 </div>
 
+
         </div>
+
+<div id="map" style="height: 400px; width: 100%;"></div>
+
+<script>
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+
+    const map = new mapboxgl.Map({
+        container: "map",
+        style: "mapbox://styles/mapbox/streets-v12",
+        center: coordinates,
+        zoom: 10,
+        accessToken: "<%= MAP_TOKEN %>"
+    });
+
+    // Create marker
+    
+    // Create popup
+    const popupContent = document.createElement("div");
+
+const listingTitle = document.createElement("h4");
+listingTitle.textContent = <%- JSON.stringify(listing.title) %>;
+
+const listingLocation = document.createElement("p");
+listingLocation.textContent = <%- JSON.stringify(listing.location) %>;
+
+popupContent.append(listingTitle, listingLocation);
+
+const popup = new mapboxgl.Popup({ offset: 25 })
+    .setDOMContent(popupContent);
+
+const marker = new mapboxgl.Marker({ color: "red" })
+    .setLngLat(coordinates)
+    .setPopup(popup)
+    .addTo(map);
+</script>
 
         <script src="/js/validation.js"></script>
 
