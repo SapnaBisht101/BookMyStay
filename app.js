@@ -101,9 +101,9 @@ app.use("/",userRoute);
 
 
 
-// app.get("/",(req,res)=>{
-//     res.send('i  am root');
-// });
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.all("/{*splat}",(req,res,next)=>{
     next(new ExpressError(404,"Page not found"))
