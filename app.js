@@ -14,11 +14,25 @@ const passport=require("passport")
 const localStrategy=require("passport-local")
 const User=require("./models/user.js")
 const userRoute=require("./routes/user.js")
+const dburl=process.env.ATLASDB_URL
+const { MongoStore } = require("connect-mongo");
 
+const store= MongoStore.create({
+     mongoUrl: dburl,
+     crypto:{
+        secret:process.env.SECRET
+     },
+     touchAfter:24*60*60
+});
+
+store.on("error",(err)=>{
+    console.log("Error with MongoAtlas",err);
+});
 
 
 const sessionOptions={
-    secret:"secretKeyMeri",
+    store,
+    secret:process.env.SECRET,
     resave:false,
     saveUninitialized:true,
     cookie:{
@@ -39,7 +53,7 @@ main().then(()=>{
 })
 
 async function main(){
-    await mongoose.connect(MONGO_URL);
+    await mongoose.connect(dburl);
 }
 
 app.set("view engine","ejs");
